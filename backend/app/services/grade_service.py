@@ -1,6 +1,6 @@
 from ..extensions import db
 from ..models import Grade, Student
-from .gpa import calculate_summary
+from .gpa import calculate_summary, calculate_semester_report
 
 
 def list_grades():
@@ -73,3 +73,12 @@ def get_transcript(student_no):
         "summary": calculate_summary(grades),
         "grades": [grade.to_dict() for grade in grades],
     }
+
+
+def get_semester_report(student_no):
+    student = Student.query.filter_by(student_no=student_no).first()
+    if not student:
+        return None
+    grades = Grade.query.filter_by(student_id=student.id).order_by(Grade.semester, Grade.course_code).all()
+    semesters = sorted(set(g.semester for g in grades))
+    return calculate_semester_report(student, grades, semesters)

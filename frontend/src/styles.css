@@ -390,6 +390,48 @@ blockquote {
   color: #be123c;
 }
 
+.semester-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.semester-metrics {
+  grid-template-columns: repeat(5, minmax(100px, 1fr));
+}
+
+.semester-courses {
+  display: grid;
+  gap: 16px;
+}
+
+.course-group-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.course-group-title.passed {
+  color: #166534;
+  border-color: #86efac;
+}
+
+.course-group-title.failed {
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.score-pass {
+  color: #166534;
+  font-weight: 600;
+}
+
+.score-fail {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
 @media (max-width: 960px) {
   .app-shell {
     grid-template-columns: 1fr;
@@ -416,7 +458,8 @@ blockquote {
 
   .split-grid,
   .split-grid.narrow,
-  .metric-grid {
+  .metric-grid,
+  .semester-metrics {
     grid-template-columns: 1fr;
   }
 

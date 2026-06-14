@@ -30,6 +30,7 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   getTranscript: (studentNo) => request(`/students/${studentNo}/transcript`),
+  getSemesterReport: (studentNo) => request(`/students/${studentNo}/semester-report`),
   listAppeals: () => request("/appeals"),
   createAppeal: (payload) =>
     request("/appeals", {

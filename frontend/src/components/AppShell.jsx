@@ -1,9 +1,10 @@
-import { BookOpenCheck, ClipboardList, GraduationCap, SearchCheck } from "lucide-react";
+import { BookOpenCheck, ClipboardList, GraduationCap, SearchCheck, FileBarChart } from "lucide-react";
 
 const tabs = [
   { id: "teacher", label: "成绩录入", icon: ClipboardList },
   { id: "student", label: "学生查询", icon: SearchCheck },
   { id: "appeals", label: "申诉处理", icon: BookOpenCheck },
+  { id: "report", label: "学期报告", icon: FileBarChart },
 ];
 
 export default function AppShell({ activeTab, onTabChange, children }) {

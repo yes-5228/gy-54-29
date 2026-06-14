@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
 
 from ..models import Student
-from ..services.grade_service import get_transcript
+from ..services.grade_service import get_transcript, get_semester_report
 
 students_bp = Blueprint("students", __name__)
 
@@ -18,6 +18,14 @@ def index():
 @students_bp.get("/<student_no>/transcript")
 def transcript(student_no):
     result = get_transcript(student_no)
+    if not result:
+        return jsonify({"message": "未找到该学生成绩"}), 404
+    return jsonify(result)
+
+
+@students_bp.get("/<student_no>/semester-report")
+def semester_report(student_no):
+    result = get_semester_report(student_no)
     if not result:
         return jsonify({"message": "未找到该学生成绩"}), 404
     return jsonify(result)
